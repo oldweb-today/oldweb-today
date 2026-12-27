@@ -418,8 +418,12 @@ class OldWebToday extends LitElement
               </a>
             </div>
           </div>
-          <div class="column" style="display:flex; justify-content: center;">
+          <div class="column" style="display:grid; justify-content: center; height: fit-content; justify-items: right;">
             ${this.renderEmulator()}
+            <button @click="${this.onFullScreen}" class="btn btn-sm fullscreen-button" style="display: flex;align-items: center;width: fit-content;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" width="75%" height="75%"><g class="ytp-fullscreen-button-corner-0" transform="matrix(26.617918, 0, 0, 26.617918, -223.122513, -223.122498)" style=""><path d="m 10,16 2,0 0,-4 4,0 0,-2 L 10,10 l 0,6 0,0 z"></path><path d="m 10,16 2,0 0,-4 4,0 0,-2 L 10,10 l 0,6 0,0 z"></path></g><g transform="matrix(26.617918, 0, 0, 26.617918, -223.122513, -223.122498)"><path d="m 20,10 0,2 4,0 0,4 2,0 L 26,10 l -6,0 0,0 z"></path><path d="m 20,10 0,2 4,0 0,4 2,0 L 26,10 l -6,0 0,0 z"></path></g><g transform="matrix(26.617918, 0, 0, 26.617918, -223.122513, -223.122498)"><path d="m 24,24 -4,0 0,2 L 26,26 l 0,-6 -2,0 0,4 0,0 z"></path><path d="m 24,24 -4,0 0,2 L 26,26 l 0,-6 -2,0 0,4 0,0 z"></path></g><g transform="matrix(26.617918, 0, 0, 26.617918, -223.122513, -223.122498)"><path d="M 12,20 10,20 10,26 l 6,0 0,-2 -4,0 0,-4 0,0 z"></path><path d="M 12,20 10,20 10,26 l 6,0 0,-2 -4,0 0,-4 0,0 z"></path></g></svg>
+              &nbsp;Fullscreen
+            </button>
           </div>
         </div>
       </div>
@@ -503,6 +507,19 @@ class OldWebToday extends LitElement
 
       window.emulator.run();
     });
+  }
+
+  onFullScreen() {
+    const fullscreenButton = document.querySelector(".fullscreen-button")
+    const currentEmu = document.querySelector("owt-v86-browser, owt-bas-browser, owt-halfix-browser, owt-native")
+
+    if (currentEmu.requestFullscreen) {
+      currentEmu.requestFullscreen();
+    } else if (currentEmu.webkitRequestFullscreen) { /* Safari */
+      currentEmu.webkitRequestFullscreen();
+    } else if (currentEmu.msRequestFullscreen) { /* IE11 */
+      currentEmu.msRequestFullscreen();
+    }
   }
 }
 
